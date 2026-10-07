@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.15] - 2026-10-07
+
+### Fixed
+- **Unwrap Volatile Config Boxes at Startup** (#97): `apply()` now calls `plainConfig(config)` at the boundary, ensuring volatile boxes resolve to primitive values and preventing `current.profiles` from evaluating to an empty array.
+- **Harden Self-Update Arguments** (#98): Removed `--config.minimumReleaseAge=0` from `installExact` in `lib/plugin-updater.js`, adhering to standard DSH supply-chain quarantine policies.
+- **Canonical DSH Theme Tokens** (#99): Replaced 9 non-existent theme tokens with canonical DSH tokens (`--dsw-alias-state-business-primary`, `--dsw-alias-state-warn-primary`, and `color-mix(...)`), restoring visibility and contrast for status LEDs in both light and dark themes.
+- **Diagnostic Logging on Active Profile Failure** (#100): Added warning logging to `scope.set('activeProfileId', ...)` in `lib/client.js` when setting active profile fails.
+
 ## [0.1.14] - 2026-09-30
 
 ### Fixed
