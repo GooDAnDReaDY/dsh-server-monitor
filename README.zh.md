@@ -169,6 +169,12 @@ flowchart LR
 | POST | `/dsh-server-monitor/runbooks/save` | 新建或更新运维脚本。 |
 | POST | `/dsh-server-monitor/runbooks/delete` | 删除运维脚本。 |
 | POST | `/dsh-server-monitor/runbooks/exec` | 在单台服务器或按标签批量执行脚本。 |
+| GET | `/dsh-server-monitor/alerts/config` | 获取告警阈值及 Webhook URL 配置。 |
+| POST | `/dsh-server-monitor/alerts/save` | 保存告警阈值及 Webhook 配置。 |
+| POST | `/dsh-server-monitor/alerts/test` | 发送测试告警通知。 |
+| GET | `/dsh-server-monitor/alerts/history` | 查看近期告警与异常事件历史。 |
+| GET | `/dsh-server-monitor/files/read` | 通过 SSH 安全读取远程配置文件。 |
+| POST | `/dsh-server-monitor/files/write` | 保存配置文件并自动生成 `.bak` 备份。 |
 
 快照按配置缓存 15 秒，并发请求共享同一次采集；保存或删除会清除该配置缓存。
 

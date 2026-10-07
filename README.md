@@ -172,6 +172,12 @@ These DSH-client routes accept only a loopback client. Origin, Referer and Sec-F
 | POST | `/dsh-server-monitor/runbooks/save` | Add or update a maintenance runbook. |
 | POST | `/dsh-server-monitor/runbooks/delete` | Delete a maintenance runbook. |
 | POST | `/dsh-server-monitor/runbooks/exec` | Execute runbook on a single server or across hosts matching a tag. |
+| GET | `/dsh-server-monitor/alerts/config` | Retrieve current alert thresholds and webhook URL. |
+| POST | `/dsh-server-monitor/alerts/save` | Update alert thresholds and webhook configuration. |
+| POST | `/dsh-server-monitor/alerts/test` | Trigger a test incident alert delivery. |
+| GET | `/dsh-server-monitor/alerts/history` | Retrieve recent incident alert history. |
+| GET | `/dsh-server-monitor/files/read` | Read remote configuration file safely over SSH. |
+| POST | `/dsh-server-monitor/files/write` | Save remote file with atomic `.bak` backup creation. |
 
 Snapshots are cached per profile for 15 seconds from collection start; concurrent requests share a collection. Save/delete invalidates that profile’s cache.
 

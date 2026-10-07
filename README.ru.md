@@ -169,6 +169,12 @@ flowchart LR
 | POST | `/dsh-server-monitor/runbooks/save` | Создание или изменение сценария обслуживания. |
 | POST | `/dsh-server-monitor/runbooks/delete` | Удаление сценария обслуживания. |
 | POST | `/dsh-server-monitor/runbooks/exec` | Запуск сценария на сервере или группе по тегам. |
+| GET | `/dsh-server-monitor/alerts/config` | Получение настроек оповещений и webhook URL. |
+| POST | `/dsh-server-monitor/alerts/save` | Сохранение порогов оповещений и webhook URL. |
+| POST | `/dsh-server-monitor/alerts/test` | Тестовая отправка аварийного оповещения. |
+| GET | `/dsh-server-monitor/alerts/history` | История недавних инцидентов и оповещений. |
+| GET | `/dsh-server-monitor/files/read` | Безопасное чтение удаленного конфигурационного файла. |
+| POST | `/dsh-server-monitor/files/write` | Запись файла с автоматическим созданием `.bak` резервной копии. |
 
 Снимки кэшируются по профилю на 15 секунд; параллельные запросы используют один сбор. Сохранение/удаление сбрасывает кэш.
 

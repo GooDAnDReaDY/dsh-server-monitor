@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.17] - 2026-10-07
+
+### Added
+- **Multi-Tab Terminal & Persistent Sessions (#89)**:
+  - Multi-tab terminal modal allowing simultaneous connections to multiple servers.
+  - Automatic `tmux`/`screen` session preservation (`dsh-term`) across disconnects and tab switching.
+  - Full output scrollback retention when switching between active tabs.
+- **Hardware Sensors & S.M.A.R.T Drive Telemetry (#90)**:
+  - Thermal zone and core temperature telemetry from `/sys/class/thermal` and `sensors`.
+  - S.M.A.R.T drive health status inspection for NVMe and SATA disks via `smartctl`.
+  - Interactive temperature badge with color-coded warning states (<65°C, 65-80°C, >80°C) and drive health indicators.
+- **Incident Alerts & Webhook Notifications (#91)**:
+  - Webhook integration with threshold monitoring for disk, memory, CPU, and host offline states.
+  - Configurable cooldown window (default 15 minutes) to prevent alert storming.
+  - Dedicated `/alerts/test` endpoint and in-memory incident history audit log.
+- **Remote Configuration File Viewer & Safe Editor (#92)**:
+  - Secure remote file browsing and editing via SSH subsystem with path sanitization and 1MB buffer bounds.
+  - Automatic atomic backup `.bak.<timestamp>` generation prior to file writes.
+  - Quick presets for common Linux configuration targets (`/etc/nginx/nginx.conf`, `/etc/hosts`, `docker-compose.yml`, etc.).
+
 ## [0.1.16] - 2026-10-07
 
 ### Added
