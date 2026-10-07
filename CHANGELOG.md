@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.16] - 2026-10-07
+
+### Added
+- **Docker & Podman Container Management** (#86):
+  - Added container cards with running/exited state, image, port bindings, and uptime.
+  - Added quick container actions (start, stop, restart) with automatic docker/podman detection in `lib/ssh-service.js` and `POST /dsh-server-monitor/containers/action`.
+  - Added container logs viewer modal (`--tail 100`) via `GET /dsh-server-monitor/containers/logs`.
+  - Updated snapshot probe in `lib/snapshot-commands.js` to report both active and stopped containers (`docker ps -a` / `podman ps -a`).
+- **System Logs Streaming & AI Diagnostics** (#87):
+  - Added system log viewer via `GET /dsh-server-monitor/logs` querying `journalctl` (or syslog/eventlog) with unit and priority (`err..emerg`, `warning..emerg`, `all`) filtering.
+  - Added one-click "Analyze with AI" context exporter that formats a complete diagnostic prompt with recent error logs and copies it to clipboard.
+- **Maintenance Runbooks & Script Snippets** (#88):
+  - Added runbook library schema and storage in `lib/index.js` with default recipes (disk space, RAM top, CPU top, cache cleanup, docker prune).
+  - Added REST endpoints for runbook CRUD (`/dsh-server-monitor/runbooks`, `/runbooks/save`, `/runbooks/delete`) and execution (`/runbooks/exec`).
+  - Added support for running maintenance scripts on the active server or concurrently across all servers matching a tag (`#prod`, `#staging`).
+  - Added interactive Runbooks section in dashboard with real-time exit code, duration, and output preview.
+
 ## [0.1.15] - 2026-10-07
 
 ### Fixed

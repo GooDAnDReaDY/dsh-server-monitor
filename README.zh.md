@@ -162,6 +162,13 @@ flowchart LR
 | GET | `/dsh-server-monitor/profiles/import-ssh-config` | 本地 SSH 配置中的具体主机。 |
 | GET | `/dsh-server-monitor/vendor/*` | 终端使用的 xterm 文件，仅限本机。 |
 | WebSocket | `/dsh-server-monitor/pty` | 一个已保存主机的交互 shell，仅限本机。 |
+| POST | `/dsh-server-monitor/containers/action` | Docker/Podman 容器生命周期管理（启动、停止、重启）。 |
+| GET | `/dsh-server-monitor/containers/logs` | 获取容器最新日志。 |
+| GET | `/dsh-server-monitor/logs` | 查询系统 journalctl 日志（支持按服务与错误级别过滤）。 |
+| GET | `/dsh-server-monitor/runbooks` | 获取运维脚本与运行手册列表。 |
+| POST | `/dsh-server-monitor/runbooks/save` | 新建或更新运维脚本。 |
+| POST | `/dsh-server-monitor/runbooks/delete` | 删除运维脚本。 |
+| POST | `/dsh-server-monitor/runbooks/exec` | 在单台服务器或按标签批量执行脚本。 |
 
 快照按配置缓存 15 秒，并发请求共享同一次采集；保存或删除会清除该配置缓存。
 

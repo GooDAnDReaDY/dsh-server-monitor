@@ -162,6 +162,13 @@ flowchart LR
 | GET | `/dsh-server-monitor/profiles/import-ssh-config` | Конкретные хосты из локального SSH-конфига. |
 | GET | `/dsh-server-monitor/vendor/*` | Файлы xterm для терминала, только loopback. |
 | WebSocket | `/dsh-server-monitor/pty` | Интерактивная оболочка одного хоста, только loopback. |
+| POST | `/dsh-server-monitor/containers/action` | Управление контейнерами Docker/Podman (start, stop, restart). |
+| GET | `/dsh-server-monitor/containers/logs` | Просмотр последних 100 строк логов контейнера. |
+| GET | `/dsh-server-monitor/logs` | Просмотр системных логов `journalctl` с фильтрацией по службе и ошибкам. |
+| GET | `/dsh-server-monitor/runbooks` | Список сценариев обслуживания (ранбуков). |
+| POST | `/dsh-server-monitor/runbooks/save` | Создание или изменение сценария обслуживания. |
+| POST | `/dsh-server-monitor/runbooks/delete` | Удаление сценария обслуживания. |
+| POST | `/dsh-server-monitor/runbooks/exec` | Запуск сценария на сервере или группе по тегам. |
 
 Снимки кэшируются по профилю на 15 секунд; параллельные запросы используют один сбор. Сохранение/удаление сбрасывает кэш.
 

@@ -44,7 +44,10 @@ A standalone, read-only Linux server monitor for the DeepSeek Harness sidebar. T
 - Generate Ed25519 SSH keys directly in the UI, copy a ready-to-use setup command for target servers, and verify the connection.
 - Show current host, CPU, memory, swap, disk, process, container, network, and listening-port data.
 - Refresh every 15 seconds while the sidebar is visible.
-- Background probes do not manage remote services, processes, or containers. The last hour is drawn as sparklines, and the operator can open one interactive terminal.
+- Container management for Docker and Podman: status cards (running/exited), quick start/stop/restart, and container logs modal.
+- System log viewer (`journalctl`): filter by unit and priority (`err..emerg`), with one-click "Analyze with AI" diagnostic context export.
+- Maintenance runbooks: curated snippet library and custom scripts, executable on target host or across servers by tag (`#prod`, `#staging`).
+- The last hour is drawn as sparklines, and the operator can open an interactive terminal session.
 
 ## Credential boundary
 
@@ -162,6 +165,13 @@ These DSH-client routes accept only a loopback client. Origin, Referer and Sec-F
 | GET | `/dsh-server-monitor/profiles/import-ssh-config` | Concrete hosts from the local SSH config. |
 | GET | `/dsh-server-monitor/vendor/*` | xterm files for the terminal, loopback only. |
 | WebSocket | `/dsh-server-monitor/pty` | Interactive shell for one saved host, loopback only. |
+| POST | `/dsh-server-monitor/containers/action` | Start, stop, or restart a Docker/Podman container. |
+| GET | `/dsh-server-monitor/containers/logs` | Fetch container logs with tail limit. |
+| GET | `/dsh-server-monitor/logs` | Query system logs (`journalctl`) with unit and priority filtering. |
+| GET | `/dsh-server-monitor/runbooks` | List configured and default maintenance runbooks. |
+| POST | `/dsh-server-monitor/runbooks/save` | Add or update a maintenance runbook. |
+| POST | `/dsh-server-monitor/runbooks/delete` | Delete a maintenance runbook. |
+| POST | `/dsh-server-monitor/runbooks/exec` | Execute runbook on a single server or across hosts matching a tag. |
 
 Snapshots are cached per profile for 15 seconds from collection start; concurrent requests share a collection. Save/delete invalidates that profile’s cache.
 
