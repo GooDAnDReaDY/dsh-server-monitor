@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.18] - 2026-10-15
+
+### Security
+- **DSH Session Auth & Fail-Closed Request Rejection (#104)**:
+  - Wire canonical DSH `connection.requestRejection(req)` in `isTrustedRequest` across all HTTP endpoints, WebSocket PTY bridge, and plugin updater.
+  - Fail closed on missing, rejected, or invalid sessions, preventing unauthorized loopback curl attacks.
+- **Strict Shell Path Escaping & Injection Rejection (#104)**:
+  - Expand `readFile` and `writeFile` denylist in `lib/ssh-service.js` to reject quotes (`"`, `'`), backslashes (`\`), tabs, and newlines (`\r\n`).
+  - Encapsulate interpolated file paths with safe single-quote escaping `'...'\''...'` preventing shell command breakout.
+- **SSRF Validation for Webhook Alerts (#104)**:
+  - Implement `validateWebhookUrl()` requiring `http:`/`https:` protocols.
+  - Deny access to cloud metadata services (`169.254.169.254`, `metadata.google.internal`, `instance-data`) and link-local address ranges (`169.254.0.0/16`, `fe80::/10`, `fd00::/8`).
+  - Validate webhook targets in both `/alerts/test` and `/alerts/save`.
+- **Pre-Auth Version Metadata Protection (#104)**:
+  - Guard `/dsh-server-monitor/update` endpoint with session-backed `isTrustedRequest(request, { connection })`.
+
 ## [0.1.17] - 2026-10-07
 
 ### Added
