@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.19] - 2026-10-18
+
+### Fixed
+- **Settings Slots Lifecycle & Idempotency (#118)**:
+  - Return disposer functions from `registerPluginSlots` and `bindPluginSlots` to `configForms.whileServed`.
+  - Fix duplicate slot registrations for keyed slot `plugins.row.config` and list slot `plugins.item` during single Web boot in DSH `0.2.1-rc.2`.
+  - Ensure clean teardown when settings forms are unserved (page switch/navigation) and idempotent re-registration upon re-serving.
+  - Wire direct `ctx.configForms.whileServed` attachment when `configForms` is already available on context.
+
 ## [0.1.18] - 2026-10-15
 
 ### Security
