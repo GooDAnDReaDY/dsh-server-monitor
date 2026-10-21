@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.20] - 2026-10-21
+
+### Fixed
+- **Windows Credential Vault & Private Key Security (#120)**:
+  - Fix crash on Windows boot where `VaultService` required POSIX mode `0600`.
+  - On Windows (`win32`), replace POSIX mode bit enforcement with NTFS ACL owner-only protection via `icacls`, removing inheritance and restricting access to current user (`%USERNAME%`), `SYSTEM` (`*S-1-5-18`), and `Administrators` (`*S-1-5-32-544`).
+  - Add graceful warning fallback without throwing if ACL application fails (e.g. non-NTFS volumes).
+  - Apply cross-platform `secureFileOwnerOnly` to `VaultService` secrets vault and `SshService.generateAndStoreKey` generated private keys.
+  - Maintain strict POSIX `0600` verification on Linux/macOS.
+
+
 ## [0.1.19] - 2026-10-18
 
 ### Fixed
