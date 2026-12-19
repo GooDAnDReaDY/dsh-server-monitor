@@ -1,4 +1,12 @@
 # Changelog
+## 0.1.23 (2026-12-19)
+
+- Compatibility (#125): host-webserver, settings and tools peers now include explicit bounded 0.3 arms.
+- Hygiene (#126): replaced silent void/empty catch blocks with noteSuppressed/debug logging.
+
+## 0.1.22 (2026-12-12)
+
+- Fix:  теперь покрывает предрелизы 0.3 явно (`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`). Прежний диапазон не включал `0.3.0-rc.1` по правилам semver для prerelease, из-за чего загрузчик dsh 0.3.0-rc.1 отсекал бандл.
 
 ## 0.1.21
 
